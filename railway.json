@@ -5,7 +5,7 @@
     "buildCommand": "npx prisma generate && npm run build"
   },
   "deploy": {
-    "startCommand": "HOSTNAME=0.0.0.0 NEXTAUTH_URL=https://$RAILWAY_PUBLIC_DOMAIN node .next/standalone/server.js",
+    "startCommand": "/bin/sh -c \"HOSTNAME=0.0.0.0 NEXTAUTH_URL=https://$RAILWAY_PUBLIC_DOMAIN node server.js\"",
     "healthcheckPath": "/api/health",
     "healthcheckTimeout": 30,
     "restartPolicyType": "ON_FAILURE",
