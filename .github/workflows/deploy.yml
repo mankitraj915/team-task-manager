@@ -1,0 +1,28 @@
+name: Deploy
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+      - run: npm ci
+      - run: npx prisma generate
+      - run: npm run build
+      
+      - name: Build Web Image
+        run: docker build -f Dockerfile -t taskforge-web .
+        
+      - name: Build Sync Engine Image
+        run: docker build -f Dockerfile.sync -t taskforge-sync .
+        
+      # Simulated push to Railway or similar via their CLI
+      # railway up -d
